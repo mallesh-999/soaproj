@@ -1,0 +1,3 @@
+[submodule "spring-microservices"]
+    path = spring-microservices
+    url = git@github.com:charan291206/spring-microservices.git

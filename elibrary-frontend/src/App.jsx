@@ -11,9 +11,6 @@ const daysRemaining = (dueDateStr) => {
   return Math.ceil(diff / (1000 * 60 * 60 * 24));
 };
 
-/* -------------------------------------------------------------
- * 1. Authentication Component (JWT Sign In & Sign Up)
- * ------------------------------------------------------------- */
 function Auth({ onLogin }) {
   const [mode, setMode] = useState('signin');
   const [username, setUsername] = useState('');

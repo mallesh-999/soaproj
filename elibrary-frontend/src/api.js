@@ -1,4 +1,3 @@
-// All API requests route through the Spring Cloud API Gateway (port 8080 proxied at /api in Vite)
 const BASE = '/api';
 
 async function req(method, path, body) {
@@ -11,7 +10,6 @@ async function req(method, path, body) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
-
   const text = await res.text();
   let data = null;
   try {
@@ -56,9 +54,6 @@ export const api = {
   deleteBook: (id) => req('DELETE', `/catalog/${id}`),
   seedCatalog: () => req('POST', '/catalog/seed'),
 
-  // -------------------------------------------------------------
-  // 3. Circulation Microservice (Issue, Return, Renew, FeignClient)
-  // -------------------------------------------------------------
   issueBook: (bookId, userId, username, userRole) =>
     req('POST', `/circulation/issue?${q({ bookId, userId, username, userRole })}`),
   returnBook: (recordId) => req('POST', `/circulation/return/${recordId}`),
@@ -69,9 +64,6 @@ export const api = {
   getOverdueLoans: () => req('GET', '/circulation/overdue'),
   deleteCirculation: (id) => req('DELETE', `/circulation/${id}`),
 
-  // -------------------------------------------------------------
-  // 4. Digital Resource Microservice (Load Balancing with RestClient)
-  // -------------------------------------------------------------
   requestDigitalAccess: (bookId, userId, username, accessType = 'ONLINE_READ') =>
     req('POST', `/digital/access?${q({ bookId, userId, username, accessType })}`),
   placeHoldReservation: (bookId, userId, username) =>
